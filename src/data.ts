@@ -65,6 +65,8 @@ export type Work = {
   subtitle: string
   href?: string
   image?: string
+  /** One-shot hover video. `image` is the resting last frame. */
+  motion?: string
   onDark?: boolean
 }
 
@@ -74,7 +76,9 @@ export const workRows: Work[][] = [
       title: 'Nomo',
       subtitle: "Feels the table's atmosphere and each player's mood in real time.",
       href: nomoUrl,
-      image: `${import.meta.env.BASE_URL}nomo-hero.jpg`,
+      image: `${import.meta.env.BASE_URL}nomo-card.jpg`,
+      motion: `${import.meta.env.BASE_URL}nomo-card.mp4`,
+      onDark: true,
     },
     {
       title: 'Coralra',

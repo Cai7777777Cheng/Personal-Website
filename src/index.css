@@ -326,6 +326,18 @@ button { font: inherit; color: inherit; }
   object-position: center;
 }
 .card-link:hover .card-photo { filter: brightness(0.97); }
+.has-motion { background: #000; }
+.has-motion .card-photo {
+  object-fit: contain;
+  object-position: center;
+  background: #000;
+}
+.card-link.has-motion:hover .card-photo { filter: none; }
+.card-video {
+  opacity: 0;
+  pointer-events: none;
+}
+.card-video.is-shown { opacity: 1; }
 .card-copy {
   position: absolute;
   z-index: 1;
@@ -539,4 +551,5 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-layer { transition: none; }
+  .card-video { display: none; }
 }
