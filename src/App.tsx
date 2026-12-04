@@ -11,10 +11,10 @@ function ScrollWithRoute() {
 
   useEffect(() => {
     document.title = pathname.startsWith('/terms')
-      ? 'Terms & Privacy — PENG CHENGXU'
+      ? 'Terms & Privacy — Portfolio'
       : pathname.startsWith('/about')
-        ? 'About — PENG CHENGXU'
-        : 'PENG CHENGXU'
+        ? 'About — Portfolio'
+        : 'Portfolio'
     const root = document.documentElement
     const previous = root.style.scrollBehavior
     root.style.scrollBehavior = 'auto'

@@ -8,6 +8,9 @@ const links = [
   { href: '/#contact', label: 'Contact' },
 ]
 
+// Set to true to restore PENG CHENGXU as the centered wordmark.
+const SHOW_HOMEPAGE_NAME = false
+
 export function Nav() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
@@ -31,7 +34,7 @@ export function Nav() {
         About me
       </Link>
       <Link className="mark" to="/">
-        PENG CHENGXU
+        {SHOW_HOMEPAGE_NAME ? 'PENG CHENGXU' : 'PORTFOLIO'}
       </Link>
       <Link className="nav-contact" to="/#contact">
         Contact
