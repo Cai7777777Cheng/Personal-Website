@@ -548,6 +548,85 @@ button { font: inherit; color: inherit; }
   .contact-links { max-width: none; font-size: 26px; }
 }
 
+.about-locked {
+  min-height: 100svh;
+  background: #fff;
+}
+
+.gate {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(17, 17, 17, 0.4);
+}
+.gate-card {
+  width: min(100%, 380px);
+  margin: 0;
+  padding: 28px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.gate-card h2 {
+  margin: 0;
+  font-family: var(--tight);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.gate-card label {
+  display: block;
+  margin-top: 22px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.gate-card input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.gate-card input[aria-invalid='true'] { border-color: #9a3412; }
+.gate-error {
+  margin: 10px 0 0;
+  color: #9a3412;
+  font-family: var(--tight);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.gate-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+.gate-actions button {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--tight);
+  font-size: 13px;
+  line-height: 1;
+}
+.gate-actions button:hover { opacity: 0.86; }
+.gate-cancel { background: var(--pill); color: var(--ink); }
+.gate-submit { background: #ffb801; color: #000; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-layer { transition: none; }
