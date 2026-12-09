@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { isAboutUnlocked, rememberAboutUnlock } from './aboutAccess.ts'
 import { AboutPrompt } from './components/AboutPrompt.tsx'
 import { Nav } from './components/Nav.tsx'
 import { About } from './pages/About.tsx'
@@ -35,35 +34,51 @@ function ScrollWithRoute() {
 export default function App() {
   const location = useLocation()
   const navigate = useNavigate()
-  const [unlocked, setUnlocked] = useState(isAboutUnlocked)
-  const [promptOpen, setPromptOpen] = useState(
-    () => !isAboutUnlocked() && location.pathname === '/about',
-  )
-  const pathRef = useRef(location.pathname)
+  const [unlocked, setUnlocked] = useState(false)
+  const [promptOpen, setPromptOpen] = useState(location.pathname === '/about')
+  const locationKeyRef = useRef(location.key)
+  // Set only for the navigation that follows a correct password, so that
+  // arrival does not immediately lock the page again.
+  const skipNextAboutLock = useRef(false)
 
   useLayoutEffect(() => {
-    if (pathRef.current === location.pathname) return
-    pathRef.current = location.pathname
-    if (location.pathname === '/about' && !unlocked) setPromptOpen(true)
-  }, [location.pathname, unlocked])
+    if (locationKeyRef.current === location.key) return
+    locationKeyRef.current = location.key
+
+    if (location.pathname !== '/about') {
+      setUnlocked(false)
+      setPromptOpen(false)
+      return
+    }
+
+    if (skipNextAboutLock.current) {
+      skipNextAboutLock.current = false
+      return
+    }
+
+    setUnlocked(false)
+    setPromptOpen(true)
+  }, [location.key, location.pathname])
 
   function requestAbout() {
-    if (unlocked) return
+    setUnlocked(false)
     setPromptOpen(true)
   }
 
   function unlockAbout() {
-    rememberAboutUnlock()
     setUnlocked(true)
     setPromptOpen(false)
-    if (location.pathname !== '/about') navigate('/about')
+    if (location.pathname !== '/about') {
+      skipNextAboutLock.current = true
+      navigate('/about')
+    }
   }
 
   return (
     <>
       <div inert={promptOpen}>
         <ScrollWithRoute />
-        <Nav aboutUnlocked={unlocked} onAboutRequest={requestAbout} />
+        <Nav onAboutRequest={requestAbout} />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route

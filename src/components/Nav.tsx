@@ -12,20 +12,15 @@ const links = [
 // Set to true to restore PENG CHENGXU as the centered wordmark.
 const SHOW_HOMEPAGE_NAME = false
 
-export function Nav({
-  aboutUnlocked,
-  onAboutRequest,
-}: {
-  aboutUnlocked: boolean
-  onAboutRequest: () => void
-}) {
+export function Nav({ onAboutRequest }: { onAboutRequest: () => void }) {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
 
   function onAboutClick(event: MouseEvent<HTMLAnchorElement>) {
-    if (aboutUnlocked) return
     if (event.button !== 0) return
     if (event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return
+    // Ask on every primary click. A repeat click on the current /about URL
+    // would otherwise replace that history entry and leave the page unlocked.
     event.preventDefault()
     onAboutRequest()
   }

@@ -1,19 +1,12 @@
-const SESSION_KEY = 'about-unlocked'
+// Earlier builds stored a successful password in sessionStorage under
+// `about-unlocked`, which let later About clicks skip the dialog.
+// A correct password applies only to the current view. Drop the old key.
+const LEGACY_UNLOCK_KEY = 'about-unlocked'
 
-export function isAboutUnlocked() {
-  try {
-    return sessionStorage.getItem(SESSION_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-export function rememberAboutUnlock() {
-  try {
-    sessionStorage.setItem(SESSION_KEY, '1')
-  } catch {
-    // The in-memory unlock still covers this view if storage is blocked.
-  }
+try {
+  sessionStorage.removeItem(LEGACY_UNLOCK_KEY)
+} catch {
+  // Storage can be blocked. The gate does not read it.
 }
 
 export function matchesAboutPassword(value: string) {
