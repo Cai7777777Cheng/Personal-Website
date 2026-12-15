@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import type { MouseEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { nomoUrl } from '../data.ts'
 
@@ -12,23 +11,9 @@ const links = [
 // Set to true to restore PENG CHENGXU as the centered wordmark.
 const SHOW_HOMEPAGE_NAME = false
 
-export function Nav({
-  aboutUnlocked,
-  onAboutRequest,
-}: {
-  aboutUnlocked: boolean
-  onAboutRequest: () => void
-}) {
+export function Nav() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
-
-  function onAboutClick(event: MouseEvent<HTMLAnchorElement>) {
-    if (aboutUnlocked) return
-    if (event.button !== 0) return
-    if (event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return
-    event.preventDefault()
-    onAboutRequest()
-  }
 
   useEffect(() => {
     setOpen(false)
@@ -45,7 +30,6 @@ export function Nav({
         className={pathname === '/about' ? 'nav-about is-current' : 'nav-about'}
         to="/about"
         aria-current={pathname === '/about' ? 'page' : undefined}
-        onClick={onAboutClick}
       >
         About me
       </Link>
@@ -72,10 +56,7 @@ export function Nav({
                 key={link.href}
                 to={link.href}
                 aria-current={link.href === '/about' && pathname === '/about' ? 'page' : undefined}
-                onClick={(event) => {
-                  if (link.href === '/about') onAboutClick(event)
-                  setOpen(false)
-                }}
+                onClick={() => setOpen(false)}
               >
                 {link.label}
               </Link>
