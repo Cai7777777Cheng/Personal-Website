@@ -417,6 +417,11 @@ button { font: inherit; color: inherit; }
 .resume-label {
   display: block;
   margin: 0 0 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
   color: #ffb801;
   font-family: var(--mono);
   font-size: 13px;
@@ -546,11 +551,6 @@ button { font: inherit; color: inherit; }
     margin: 72px 12px 0;
   }
   .contact-links { max-width: none; font-size: 26px; }
-}
-
-.about-locked {
-  min-height: 100svh;
-  background: #fff;
 }
 
 .gate {

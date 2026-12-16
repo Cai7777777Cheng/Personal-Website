@@ -1,5 +1,19 @@
+import { useState } from 'react'
+import { ResumePrompt } from '../components/ResumePrompt.tsx'
 import type { ProfileRow } from '../data.ts'
 import { educationRows, experienceRows } from '../data.ts'
+
+const resumeHref = `${import.meta.env.BASE_URL}Peng-Chengxu-Resume.pdf`
+const resumeFilename = 'Personal CV.pdf'
+
+function saveResume() {
+  const link = document.createElement('a')
+  link.href = resumeHref
+  link.download = resumeFilename
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+}
 
 function ProfileTable({
   id,
@@ -41,15 +55,21 @@ function ProfileTable({
 }
 
 export function About() {
+  const [promptOpen, setPromptOpen] = useState(false)
+
   return (
     <main className="profile">
-      <a
-        className="resume-label"
-        href={`${import.meta.env.BASE_URL}Peng-Chengxu-Resume.pdf`}
-        download="Peng-Chengxu-Resume.pdf"
-      >
+      <button className="resume-label" type="button" onClick={() => setPromptOpen(true)}>
         Download Resume
-      </a>
+      </button>
+      <ResumePrompt
+        open={promptOpen}
+        onClose={() => setPromptOpen(false)}
+        onSuccess={() => {
+          setPromptOpen(false)
+          saveResume()
+        }}
+      />
       <img
         className="about-portrait"
         src={`${import.meta.env.BASE_URL}about-portrait.jpg`}

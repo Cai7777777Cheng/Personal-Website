@@ -5,7 +5,7 @@ import { email, phoneDisplay, phoneHref, workRows } from '../data.ts'
 const rowClass = ['row-a', 'row-b']
 
 // Set to true to restore the Contact block at the bottom of the homepage.
-const SHOW_BOTTOM_CONTACT = false
+const SHOW_BOTTOM_CONTACT = true
 
 export function Home() {
   return (

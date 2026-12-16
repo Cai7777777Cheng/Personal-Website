@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { matchesAboutPassword } from '../aboutAccess.ts'
+import { createPortal } from 'react-dom'
 
-export function AboutPrompt({
+function matchesResumePassword(value: string) {
+  return value === '7777777'
+}
+
+export function ResumePrompt({
   open,
   onClose,
   onSuccess,
@@ -12,10 +16,10 @@ export function AboutPrompt({
   onSuccess: () => void
 }) {
   if (!open) return null
-  return <AboutPromptDialog onClose={onClose} onSuccess={onSuccess} />
+  return <ResumePromptDialog onClose={onClose} onSuccess={onSuccess} />
 }
 
-function AboutPromptDialog({
+function ResumePromptDialog({
   onClose,
   onSuccess,
 }: {
@@ -26,6 +30,12 @@ function AboutPromptDialog({
   const inputRef = useRef<HTMLInputElement>(null)
   const [value, setValue] = useState('')
   const [invalid, setInvalid] = useState(false)
+
+  useEffect(() => {
+    const root = document.getElementById('root')
+    root?.setAttribute('inert', '')
+    return () => root?.removeAttribute('inert')
+  }, [])
 
   useEffect(() => {
     inputRef.current?.focus()
@@ -53,28 +63,28 @@ function AboutPromptDialog({
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (matchesAboutPassword(value)) {
+    if (matchesResumePassword(value)) {
       onSuccess()
       return
     }
     setInvalid(true)
   }
 
-  return (
+  return createPortal(
     <div className="gate" onMouseDown={onClose}>
       <form
         ref={formRef}
         className="gate-card"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="about-gate-title"
+        aria-labelledby="resume-gate-title"
         onMouseDown={(event) => event.stopPropagation()}
         onSubmit={onSubmit}
       >
-        <h2 id="about-gate-title">About me</h2>
-        <label htmlFor="about-gate-entry">Password</label>
+        <h2 id="resume-gate-title">Download Resume</h2>
+        <label htmlFor="resume-gate-entry">Password</label>
         <input
-          id="about-gate-entry"
+          id="resume-gate-entry"
           ref={inputRef}
           type="password"
           value={value}
@@ -82,14 +92,14 @@ function AboutPromptDialog({
           autoCapitalize="off"
           spellCheck={false}
           aria-invalid={invalid}
-          aria-describedby={invalid ? 'about-gate-error' : undefined}
+          aria-describedby={invalid ? 'resume-gate-error' : undefined}
           onChange={(event) => {
             setValue(event.target.value)
             setInvalid(false)
           }}
         />
         {invalid ? (
-          <p className="gate-error" id="about-gate-error">
+          <p className="gate-error" id="resume-gate-error">
             Incorrect password.
           </p>
         ) : null}
@@ -102,6 +112,7 @@ function AboutPromptDialog({
           </button>
         </div>
       </form>
-    </div>
+    </div>,
+    document.body,
   )
 }
